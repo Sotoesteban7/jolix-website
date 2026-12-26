@@ -737,7 +737,7 @@
   /* ------------------------------------------------------ HONORARIOS */
   .hon-barra{display:flex; align-items:center; gap:10px 22px; flex-wrap:wrap; margin-bottom:14px;}
   .hon-barra .field-inline{flex:none;}
-  .hon-barra .hint{margin:0; flex:1 1 320px; max-width:78ch;}
+  .hon-barra .hint{margin:0; flex:1 1 320px; max-width:110ch; font-size:12px; line-height:1.45; color:var(--muted);}
 
   /* Tarjetas: lo pagado (botón verde) por banco y en total */
   .hon-tiles{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin:0 0 16px;}
@@ -4974,7 +4974,7 @@
       '<td class="nom">' + (h.adicional ? '<span class="hon-adic">Adicional</span>' : '') + nombre + '</td>' +
       '<td class="num"><input class="hon-in hon-monto' + (Number(h.honorario) === 0 ? ' cero' : '') + '" inputmode="numeric" value="' + clp(h.honorario) + '" aria-label="Honorario de ' + etiqueta + '"></td>' +
       '<td class="pag">' + luzHonHtml(h, etiqueta) + '</td>' +
-      '<td class="est"><input class="hon-in hon-estado" maxlength="200" value="' + escapar(h.estado || "") + '" placeholder="Ej.: OK, falta comprobante" aria-label="Estado de ' + etiqueta + '"></td>' +
+      '<td class="est"><input class="hon-in hon-estado" maxlength="200" value="' + escapar(h.estado || "") + '" aria-label="Estado de ' + etiqueta + '"></td>' +
       '<td><select class="hon-in hon-banco" aria-label="Banco de ' + etiqueta + '">' + bancos + '</select></td>' +
       '<td class="acc">' + (h.adicional
         ? '<button type="button" class="hon-btn del" title="Eliminar este honorario adicional" aria-label="Eliminar honorario adicional de ' + nombre + '">×</button>'
