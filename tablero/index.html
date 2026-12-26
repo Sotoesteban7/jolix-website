@@ -337,6 +337,31 @@
   .form-cliente .g.crece{flex:1 1 200px;}
   .form-cliente input.control{width:100%;}
 
+  /* Editar cliente: tres columnas iguales; los campos, los servicios y el precio comparten las mismas líneas */
+  .ec-seccion{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 12px; margin-top:12px;}
+  .ec-seccion + .ec-seccion{margin-top:15px; padding-top:13px; border-top:1px solid var(--line);}
+  .ec-seccion h3{grid-column:1 / -1; font-size:13.5px; color:var(--purple-deep); margin-bottom:-2px;}
+  .ec-campo{display:flex; flex-direction:column; gap:5px; min-width:0;}
+  .ec-campo.doble{grid-column:span 2;}
+  .ec-campo label, .ec-precio label{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--faint); font-weight:600;}
+  .ec-seccion .control, .ec-seccion input.monto{width:100%; height:38px;}
+  .ec-servicios{grid-column:1 / -1; display:grid; grid-template-columns:subgrid; gap:8px 12px;}
+  .ec-servicios .chk{justify-content:center; text-align:center; min-height:36px; padding:5px 8px; line-height:1.2;}
+  .ec-precio{grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:center;}
+  .ec-precio label{grid-column:span 2; text-align:right;}
+  #modal-cliente-editar .modal-card{padding-top:22px; padding-bottom:22px;}
+  .ec-pie{display:flex; align-items:center; gap:10px; margin-top:16px;}
+  .ec-pie #btn-eliminar-cliente{margin-right:auto;}
+  @media (max-width:560px){
+    .ec-seccion{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ec-campo.doble{grid-column:1 / -1;}
+    .ec-campo:not(.doble){grid-column:1 / -1;}
+    .ec-precio label{grid-column:auto; text-align:left;}
+    .ec-pie{flex-wrap:wrap;}
+    .ec-pie .btn{flex:1 1 40%;}
+    .ec-pie #btn-guardar-cliente{order:-1; flex-basis:100%;}
+  }
+
   .servicios{display:flex; gap:7px; flex-wrap:wrap;}
   .chk{display:inline-flex; align-items:center; gap:7px; background:var(--mist); border:1px solid transparent; color:var(--muted); border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:600; font-family:'Poppins',sans-serif;}
   .chk[aria-pressed="true"]{background:var(--chk-color, var(--purple)); border-color:var(--chk-color, var(--purple)); color:#fff;}
@@ -1446,55 +1471,59 @@
 <div class="modal" id="modal-cliente-editar" hidden>
   <div class="modal-card modal-ancho">
     <h2>Editar cliente</h2>
-    <div class="form-cliente">
-      <div class="g crece">
+    <div class="ec-seccion">
+      <h3>Datos de la empresa</h3>
+      <div class="ec-campo doble">
         <label for="e-nombre">Nombre o razón social</label>
         <input id="e-nombre" class="control" autocomplete="off">
       </div>
-      <div class="g">
+      <div class="ec-campo">
         <label for="e-rut">RUT</label>
-        <input id="e-rut" class="control" style="width:150px" autocomplete="off">
+        <input id="e-rut" class="control" autocomplete="off">
       </div>
-      <div class="g">
+      <div class="ec-campo doble">
         <label for="e-rubro">Rubro</label>
-        <select id="e-rubro" class="control" style="width:170px"></select>
+        <select id="e-rubro" class="control"></select>
       </div>
-      <div class="g">
-        <label for="e-email">Correo (portal)</label>
-        <input id="e-email" class="control" type="email" style="width:200px" autocomplete="off">
-      </div>
-      <div class="g">
-        <label for="e-telefono">Teléfono</label>
-        <input id="e-telefono" class="control" type="tel" style="width:160px" autocomplete="off">
-      </div>
-      <div class="g">
-        <label for="e-precio">Precio servicios</label>
-        <input id="e-precio" class="monto" inputmode="numeric" placeholder="$0" style="width:130px" aria-label="Precio mensual de los servicios">
-      </div>
-      <div class="g">
+      <div class="ec-campo">
         <label for="e-estado">Estado</label>
-        <select id="e-estado" class="control" style="width:120px">
+        <select id="e-estado" class="control">
           <option value="true">Activo</option>
           <option value="false">Inactivo</option>
         </select>
       </div>
-      <div class="g" style="width:100%;">
-        <label>Servicios</label>
-        <div class="servicios">
-          <button class="chk" data-editar-srv="contabilidad" aria-pressed="false" style="--chk-color:#5B32C9">Contabilidad</button>
-          <button class="chk" data-editar-srv="facturacion" aria-pressed="false" style="--chk-color:#8253F3">Facturación</button>
-          <button class="chk" data-editar-srv="gestion_personas" aria-pressed="false" style="--chk-color:#9A5FBE">Gestión de personas</button>
-          <button class="chk" data-editar-srv="formalizacion" aria-pressed="false" style="--chk-color:#D06B7A">Formalización</button>
-          <button class="chk" data-editar-srv="renta" aria-pressed="false" style="--chk-color:#FF8585">Operación Renta</button>
-          <button class="chk" data-editar-srv="asesoria" aria-pressed="false" style="--chk-color:#E85F5F">Asesoría Contable</button>
-        </div>
+    </div>
+    <div class="ec-seccion">
+      <h3>Contacto</h3>
+      <div class="ec-campo doble">
+        <label for="e-email">Correo (portal)</label>
+        <input id="e-email" class="control" type="email" autocomplete="off">
+      </div>
+      <div class="ec-campo">
+        <label for="e-telefono">Teléfono</label>
+        <input id="e-telefono" class="control" type="tel" autocomplete="off">
+      </div>
+    </div>
+    <div class="ec-seccion">
+      <h3 id="ec-titulo-servicios">Servicios</h3>
+      <div class="ec-servicios" role="group" aria-labelledby="ec-titulo-servicios">
+        <button class="chk" data-editar-srv="contabilidad" aria-pressed="false" style="--chk-color:#5B32C9">Contabilidad</button>
+        <button class="chk" data-editar-srv="facturacion" aria-pressed="false" style="--chk-color:#8253F3">Facturación</button>
+        <button class="chk" data-editar-srv="gestion_personas" aria-pressed="false" style="--chk-color:#9A5FBE">Gestión de personas</button>
+        <button class="chk" data-editar-srv="formalizacion" aria-pressed="false" style="--chk-color:#D06B7A">Formalización</button>
+        <button class="chk" data-editar-srv="renta" aria-pressed="false" style="--chk-color:#FF8585">Operación Renta</button>
+        <button class="chk" data-editar-srv="asesoria" aria-pressed="false" style="--chk-color:#E85F5F">Asesoría Contable</button>
+      </div>
+      <div class="ec-precio">
+        <label for="e-precio">Precio servicios</label>
+        <input id="e-precio" class="monto" inputmode="numeric" placeholder="$0" aria-label="Precio mensual de los servicios">
       </div>
     </div>
     <p class="interview-status" id="editar-cliente-status" style="font-size:13px; color:var(--pend); margin:10px 0 0;"></p>
-    <div style="display:flex; gap:10px; margin-top:18px;">
-      <button class="btn ghost" id="btn-eliminar-cliente" style="flex:1;">Eliminar</button>
-      <button class="btn ghost" id="btn-cancelar-cliente-editar" style="flex:1;">Cancelar</button>
-      <button class="btn" id="btn-guardar-cliente" style="flex:1;">Guardar cambios</button>
+    <div class="ec-pie">
+      <button class="btn ghost" id="btn-eliminar-cliente">Eliminar</button>
+      <button class="btn ghost" id="btn-cancelar-cliente-editar">Cancelar</button>
+      <button class="btn" id="btn-guardar-cliente">Guardar cambios</button>
     </div>
   </div>
 </div>
@@ -2686,7 +2715,6 @@
     var btnBorrar = $("btn-eliminar-cliente");
     btnBorrar.dataset.confirmando = "";
     btnBorrar.className = "btn ghost";
-    btnBorrar.style.flex = "1";
     btnBorrar.textContent = "Eliminar";
     $("modal-cliente-editar").hidden = false;
     /* El precio también cambia desde la pestaña Honorarios (por otra persona, o por ti mismo desde otra pantalla):
@@ -2798,13 +2826,11 @@
     }
     b.dataset.confirmando = "1";
     b.className = "btn peligro";
-    b.style.flex = "1";
     b.textContent = "¿Seguro? Se desactivará";
     setTimeout(function(){
       if (!b.isConnected || b.dataset.confirmando !== "1") return;
       b.dataset.confirmando = "";
       b.className = "btn ghost";
-      b.style.flex = "1";
       b.textContent = "Eliminar";
     }, 4000);
   });
