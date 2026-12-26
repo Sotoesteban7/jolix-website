@@ -337,20 +337,22 @@
   .form-cliente .g.crece{flex:1 1 200px;}
   .form-cliente input.control{width:100%;}
 
-  /* Editar cliente: tres columnas iguales; los campos, los servicios y el precio comparten las mismas líneas */
+  /* Nuevo y Editar cliente: tres columnas iguales; los campos, los servicios y el precio comparten las mismas líneas */
   .ec-seccion{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 12px; margin-top:12px;}
   .ec-seccion + .ec-seccion{margin-top:15px; padding-top:13px; border-top:1px solid var(--line);}
   .ec-seccion h3{grid-column:1 / -1; font-size:13.5px; color:var(--purple-deep); margin-bottom:-2px;}
   .ec-campo{display:flex; flex-direction:column; gap:5px; min-width:0;}
   .ec-campo.doble{grid-column:span 2;}
+  .ec-campo.completo{grid-column:1 / -1;}
   .ec-campo label, .ec-precio label{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--faint); font-weight:600;}
   .ec-seccion .control, .ec-seccion input.monto{width:100%; height:38px;}
   .ec-servicios{grid-column:1 / -1; display:grid; grid-template-columns:subgrid; gap:8px 12px;}
   .ec-servicios .chk{justify-content:center; text-align:center; min-height:36px; padding:5px 8px; line-height:1.2;}
   .ec-precio{grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:center;}
   .ec-precio label{grid-column:span 2; text-align:right;}
-  #modal-cliente-editar .modal-card{padding-top:22px; padding-bottom:22px;}
-  .ec-pie{display:flex; align-items:center; gap:10px; margin-top:16px;}
+  #modal-cliente-nuevo .modal-card, #modal-cliente-editar .modal-card{padding-top:22px; padding-bottom:22px;}
+  #modal-cliente-nuevo .hint{margin-bottom:0;}
+  .ec-pie{display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:16px;}
   .ec-pie #btn-eliminar-cliente{margin-right:auto;}
   @media (max-width:560px){
     .ec-seccion{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -1422,47 +1424,51 @@
   <div class="modal-card modal-ancho">
     <h2>Nuevo cliente</h2>
     <p class="hint">Marca los servicios que tiene contratados. Contabilidad activa el seguimiento de F29 y PPM; Gestión de personas activa Remuneraciones y Previred en Operación mensual.</p>
-    <div class="form-cliente">
-      <div class="g crece">
+    <div class="ec-seccion">
+      <h3>Datos de la empresa</h3>
+      <div class="ec-campo doble">
         <label for="n-nombre">Nombre o razón social</label>
         <input id="n-nombre" class="control" placeholder="Comercial Los Robles SpA" autocomplete="off">
       </div>
-      <div class="g">
+      <div class="ec-campo">
         <label for="n-rut">RUT</label>
-        <input id="n-rut" class="control" placeholder="76.543.210-9" style="width:150px" autocomplete="off">
+        <input id="n-rut" class="control" placeholder="76.543.210-9" autocomplete="off">
       </div>
-      <div class="g">
+      <div class="ec-campo completo">
         <label for="n-rubro">Rubro</label>
-        <select id="n-rubro" class="control" style="width:170px"></select>
+        <select id="n-rubro" class="control"></select>
       </div>
-      <div class="g">
+    </div>
+    <div class="ec-seccion">
+      <h3>Contacto</h3>
+      <div class="ec-campo doble">
         <label for="n-email">Correo (portal)</label>
-        <input id="n-email" class="control" type="email" placeholder="cliente@correo.com" style="width:200px" autocomplete="off">
+        <input id="n-email" class="control" type="email" placeholder="cliente@correo.com" autocomplete="off">
       </div>
-      <div class="g">
+      <div class="ec-campo">
         <label for="n-telefono">Teléfono</label>
-        <input id="n-telefono" class="control" type="tel" placeholder="+56 9 1234 5678" style="width:160px" autocomplete="off">
+        <input id="n-telefono" class="control" type="tel" placeholder="+56 9 1234 5678" autocomplete="off">
       </div>
-      <div class="g">
+    </div>
+    <div class="ec-seccion">
+      <h3 id="nc-titulo-servicios">Servicios</h3>
+      <div class="ec-servicios" role="group" aria-labelledby="nc-titulo-servicios">
+        <button class="chk" data-nuevo-srv="contabilidad" aria-pressed="false" style="--chk-color:#5B32C9">Contabilidad</button>
+        <button class="chk" data-nuevo-srv="facturacion" aria-pressed="false" style="--chk-color:#8253F3">Facturación</button>
+        <button class="chk" data-nuevo-srv="gestion_personas" aria-pressed="false" style="--chk-color:#9A5FBE">Gestión de personas</button>
+        <button class="chk" data-nuevo-srv="formalizacion" aria-pressed="false" style="--chk-color:#D06B7A">Formalización</button>
+        <button class="chk" data-nuevo-srv="renta" aria-pressed="false" style="--chk-color:#FF8585">Operación Renta</button>
+        <button class="chk" data-nuevo-srv="asesoria" aria-pressed="false" style="--chk-color:#E85F5F">Asesoría Contable</button>
+      </div>
+      <div class="ec-precio">
         <label for="n-precio">Precio servicios</label>
-        <input id="n-precio" class="monto" inputmode="numeric" placeholder="$0" style="width:130px" aria-label="Precio mensual de los servicios">
-      </div>
-      <div class="g" style="width:100%;">
-        <label>Servicios</label>
-        <div class="servicios">
-          <button class="chk" data-nuevo-srv="contabilidad" aria-pressed="false" style="--chk-color:#5B32C9">Contabilidad</button>
-          <button class="chk" data-nuevo-srv="facturacion" aria-pressed="false" style="--chk-color:#8253F3">Facturación</button>
-          <button class="chk" data-nuevo-srv="gestion_personas" aria-pressed="false" style="--chk-color:#9A5FBE">Gestión de personas</button>
-          <button class="chk" data-nuevo-srv="formalizacion" aria-pressed="false" style="--chk-color:#D06B7A">Formalización</button>
-          <button class="chk" data-nuevo-srv="renta" aria-pressed="false" style="--chk-color:#FF8585">Operación Renta</button>
-          <button class="chk" data-nuevo-srv="asesoria" aria-pressed="false" style="--chk-color:#E85F5F">Asesoría Contable</button>
-        </div>
+        <input id="n-precio" class="monto" inputmode="numeric" placeholder="$0" aria-label="Precio mensual de los servicios">
       </div>
     </div>
     <p class="interview-status" id="nuevo-cliente-status" style="font-size:13px; color:var(--pend); margin:10px 0 0;"></p>
-    <div style="display:flex; gap:10px; margin-top:18px;">
-      <button class="btn ghost" id="btn-cancelar-cliente-nuevo" style="flex:1;">Cancelar</button>
-      <button class="btn" id="btn-agregar" style="flex:1;">Agregar</button>
+    <div class="ec-pie">
+      <button class="btn ghost" id="btn-cancelar-cliente-nuevo">Cancelar</button>
+      <button class="btn" id="btn-agregar">Agregar</button>
     </div>
   </div>
 </div>
